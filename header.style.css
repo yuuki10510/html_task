@@ -1,0 +1,259 @@
+@charset "UTF-8";
+
+ html {
+  font-size: 100%;
+}
+
+img {
+    border: 0;
+    vertical-align: middle;
+}
+
+body, div, p, ul, ol, li, img, h1, h2 {
+    margin: 0;
+    padding: 0;
+}
+
+*, *::before, *::after {
+    word-break: break-all;/*強制的に改行する*/
+    -webkit-box-sizing: border-box;/*要素のはみ出しを防ぐためのもの*/
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+body {
+    color: #333;
+    font-family: "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+}
+
+.Header {
+    background-color: #fff;
+    display: grid;
+    height: 70px;
+    width: 100%;
+}
+
+.Header--common {
+    box-shadow: 0px 15px 20px 0px rgba(0, 0, 0, 0.05);
+}
+
+.HeaderContainer {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 36px 0 36px;
+    max-width: 100%;
+    position: relative;
+}
+
+.HeaderContainer>*:last-child {
+    display: inline-flex;
+}
+
+.HeaderLogo {
+    align-self: center;
+}
+
+.HeaderLogo__image--pc {
+    display: block;
+    height: 20px;
+    width: auto;
+}
+
+.HeaderLogo__image--sp {
+    display: none;
+    height: 16px;
+    width: auto;
+}
+
+.HeaderNavList {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+}
+.HeaderNavListItem {
+  display: block;
+  margin-right: 45px;
+}
+
+a {
+    color: #333;
+    text-decoration: none;
+}
+
+.HeaderNavListItem__link>span:first-child {
+    font-family: "Lato", sans-serif;
+    font-size: 12px;
+    line-height: 14.4px;
+}
+.HeaderNavListItem__link>span {
+    display: block;
+    font-weight: 700;
+    text-align: center;
+}
+
+.HeaderNavListItem__link>span:last-child {
+    font-size: 10px;
+}
+
+
+ul {
+    list-style: none;
+    box-sizing: border-box;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    padding-inline-start: 40px;
+}
+
+
+
+.HeaderNavListItem__link>span:first-child {
+    font-family: "Lato", sans-serif;
+    font-size: 12px;
+    line-height: 14.4px;
+}
+.HeaderNavListItem__link>span:last-child {
+    font-size: 10px;
+}
+
+.HeaderNavListItem:last-of-type {
+    margin-right: 0;
+}
+
+.HeaderNavListItem__button {
+    align-items: center;
+    background-color: #F79214;
+    border: none;
+    border-radius: 38px;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+    font-weight: 700;
+    height: 64px;
+    justify-content: center;
+    text-decoration: none;
+    text-align: center;
+    width: 100%;
+    font-size: 12px;
+    height: 40px;
+    padding: 0 20px;
+}
+
+
+/*ヘッダーのメディアクエリの設定*/
+
+@media screen and (max-width: 1080px) {
+    .Header {
+        background-color: #fff;
+        z-index: 10;
+    }
+    .Header--common {
+        position: fixed !important;
+    }
+    .HeaderNavHamburger {
+        cursor: pointer;
+        display: block;
+        position: relative;
+        width: 24px;
+        height: 17px;
+        margin: auto;
+        z-index: 100;
+    }
+    .HeaderNavList {
+        overflow-y: scroll;
+        position: fixed;
+        top: 60px;
+        left: 100%;
+        width: 100%;
+        display: block;
+        padding-top: 20px;
+        padding-bottom: 75px;
+        transition: transform 0.5s;
+        z-index: 99;
+        background-color: rgba(0, 0, 0, 0.8);
+        -webkit-overflow-scrolling: touch;
+        height: 100%;
+    }
+    .HeaderNavHamburger__line:first-child {
+        top: 0;
+    }
+    .HeaderNavHamburger__line {
+        position: absolute;
+        top: 50%;
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: #A2A2A4;
+        transform: translate(0, -50%);
+        border-radius: 10px;
+        transition: top 0.2s, transform 0.2s, opacity 0.3s;
+    }
+    .HeaderNavHamburger__line:last-child {
+        top: 100%;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .HeaderLogo,
+    .HeaderNavListItem,
+    .HeaderNavListItem__button {
+        transition: opacity 0.2s;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .Header {
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+    .HeaderContainer {
+        max-width: 100%;
+        margin: 0 16px;
+    }
+    .HeaderNavList {
+        top: 70px;
+    }
+    .HeaderLogo__image--pc {
+        display: none !important;
+    }
+    .HeaderLogo__image--sp {
+        display: block !important;
+    }
+}
+
+@media screen and (max-width: 414px) {
+    .Header {
+        height: 48px;
+        padding: 0;
+    }
+    .HeaderNavHamburger {
+        height: 12px;
+        width: 18px;
+    }
+    .HeaderNavList {
+        top: 48px;
+    }
+}
+
+
+
+/*hoverの設定*/
+
+@media screen and (min-width: 768px) {
+    .HeaderLogo:hover,
+    .HeaderNavListItem:hover,
+    .FirstViewContent__button:hover {
+        opacity: 0.8;
+    }
+}
+
+
+
+
+  
+
+
